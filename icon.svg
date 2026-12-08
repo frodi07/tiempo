@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf9461"/>
+      <stop offset=".55" stop-color="#a26a43"/>
+      <stop offset="1" stop-color="#5e3b27"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="50%" cy="44%" r="55%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#ffc640" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="38%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".38" stop-color="#ffe066"/>
+      <stop offset=".8" stop-color="#ffaa1f"/>
+      <stop offset="1" stop-color="#f28a0c"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#ffb52b"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rise" cx="50%" cy="100%" r="100%">
+      <stop offset="0" stop-color="#fff1a0"/><stop offset="1" stop-color="#ffc828"/>
+    </radialGradient>
+    <radialGradient id="set" cx="50%" cy="100%" r="100%">
+      <stop offset="0" stop-color="#ffc08a"/><stop offset="1" stop-color="#ff7a3c"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#3a1f0c" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <!-- fondo a sangre (sirve para máscaras redondas de Android e iOS) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#warm)"/>
+
+  <!-- arco del sol como en el widget -->
+  <path d="M96 352 Q256 120 416 352" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-dasharray="14 16" stroke-linecap="round"/>
+  <path d="M60 356H452" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 354a18 18 0 0 1 36 0z" fill="url(#rise)"/>
+  <path d="M398 354a18 18 0 0 1 36 0z" fill="url(#set)"/>
+
+  <!-- sol brillante -->
+  <circle cx="256" cy="232" r="150" fill="url(#glow)"/>
+  <g fill="url(#ray)" filter="url(#shadow)">
+    <g id="r"><rect x="246" y="98" width="20" height="44" rx="10"/></g>
+    <use href="#r" transform="rotate(45 256 232)"/>
+    <use href="#r" transform="rotate(90 256 232)"/>
+    <use href="#r" transform="rotate(135 256 232)"/>
+    <use href="#r" transform="rotate(180 256 232)"/>
+    <use href="#r" transform="rotate(225 256 232)"/>
+    <use href="#r" transform="rotate(270 256 232)"/>
+    <use href="#r" transform="rotate(315 256 232)"/>
+  </g>
+  <circle cx="256" cy="232" r="74" fill="url(#sun)" filter="url(#shadow)"/>
+  <ellipse cx="240" cy="196" rx="44" ry="26" fill="url(#gloss)" opacity=".75"/>
+</svg>
