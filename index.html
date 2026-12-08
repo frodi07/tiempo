@@ -691,6 +691,8 @@ const state = {loc:null, data:null, sceneKey:''};
 function render(d, loc, intro){
   state.data = d; state.loc = loc;
   OFF = d.utc_offset_seconds*1000;
+  // dentro de la app Android: el widget usa la misma ubicación
+  if (window.TiempoAndroid) { try { TiempoAndroid.setLocation(loc.lat, loc.lon, loc.name); } catch {} }
   const now = nowL(), today = ymd(now);
   let di = d.daily.time.indexOf(today); if (di < 0) di = 0;
   const c = d.current;
